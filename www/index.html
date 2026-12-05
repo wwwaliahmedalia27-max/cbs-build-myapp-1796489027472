@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الساعة الذكية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <header>
+        <h2>الساعة الذكية</h2>
+        <p>أدوات كاملة لإدارة وقتك</p>
+    </header>
+
+    <main>
+        <!-- Analog Clock -->
+        <section class="card clock-card">
+            <div class="analog-clock" id="analogClock">
+                <div></div>
+                <div class="hand-hour" id="handHour"></div>
+                <div class="hand-min" id="handMin"></div>
+                <div class="hand-sec" id="handSec"></div>
+                <div class="center-dot"></div>
+            </div>
+            <div class="digital-time" id="digitalTime">00:00:00</div>
+            <div class="digital-date" id="digitalDate">--</div>
+            <!-- Analog Tick Animation Logic (Visual) -->
+            <div class="clock-controls">
+                <button id="alarmBtn" class="btn icon-btn">🔔</button>
+                <button id="stopwatchBtn" class="btn icon-btn hidden">⏱️</button>
+            </div>
+        </section>
+
+        <!-- Features Tabs -->
+        <section class="card">
+            <div class="tabs">
+                <button class="tab active" data-tab="timer">مؤقّت</button>
+                <button class="tab" data-tab="stopwatch">موقّت</button>
+                <button class="tab" data-tab="world">ساعات عالمية</button>
+            </div>
+
+            <!-- Timer Tab -->
+            <div id="tab-timer" class="tab-content active">
+                <h3>مؤقّت (ملحق مؤقت)}</h3>
+                <div class="time-input">
+                    <input type="number" id="timerH" min="0" value="0" label="س">
+                    <input type="number" id="timerM" min="0" value="5" label="د">
+                    <input type="number" id="timerS" min="0" value="0" label="ث">
+                </div>
+                <div class="timer-display" id="timerDisplay">00:05:00</div>
+                <div class="btn-group">
+                    <button id="timerStart" class="btn primary">ابدأ</button>
+                    <button id="timerReset" class="btn secondary">إعادة تعيين</button>
+                </div>
+            </div>
+
+            <!-- Stopwatch Tab -->
+            <div id="tab-stopwatch" class="tab-content">
+                <h3>موقّت (عداد الوقت)</h3>
+                <div class="timer-display large" id="stopwatchDisplay">00:00:00.00</div>
+                <div class="laps-container">
+                    <div class="btn-group">
+                        <button id="stopwatchStart" class="btn primary">ابدأ/إيقاف</button>
+                        <button id="stopwatchLap" class="btn secondary hidden">لفة</button>
+                        <button id="stopwatchReset" class="btn tertiary hidden">إعادة</button>
+                    </div>
+                    <ul id="lapsList" class="laps-list"></ul>
+                </div>
+            </div>
+
+            <!-- World Clock Tab -->
+            <div id="tab-world" class="tab-content">
+                <h3>ساعات عالمية</h3>
+                <div class="world-watches-container" id="worldWatchContainer">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Alarm Section (Shows if alarm set) -->
+        <section class="card hidden" id="alarmCard">
+            <h3>إعداد المنبه</h3>
+            <div class="alarm-setup">
+                <input type="time" id="alarmInput" step="1">
+                <div class="btn-group">
+                    <button id="saveAlarm" class="btn primary">حفظ</button>
+                    <button id="clearAlarm" class="btn danger">إزالة</button>
+                </div>
+                <div class="alarm-status" id="alarmStatus"></div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>صُنع بواسطة CBS Code Pro</p>
+    </footer>
+</div>
+
+<!-- Custom Dialog for Alarm (Simulated) -->
+<div id="alerter" class="overlay hidden">
+    <div class="modal">
+        <h2>🔔 رنّة المنبه!</h2>
+        <p>الوقت الحين: <span id="alarmCurrentTime"></span></p>
+        <button id="closeAlarm" class="btn primary full-width">حسنتم</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
